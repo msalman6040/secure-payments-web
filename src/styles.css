@@ -1,0 +1,82 @@
+:root {
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --line: #e4e7f0;
+  --text: #171b2c;
+  --muted: #6b7286;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --credit: #15803d;
+  --debit: #b91c1c;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+a { color: var(--primary); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.logo {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--primary); color: #fff;
+}
+.page { max-width: 1100px; margin: 0 auto; padding: 28px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.muted { color: var(--muted); }
+.hint { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+.empty { color: var(--muted); text-align: center; padding: 18px 0; margin: 0; }
+
+.auth-card {
+  max-width: 420px; margin: 40px auto; background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 32px;
+}
+label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 0; }
+label .muted { font-weight: 400; }
+input {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+}
+input:focus { outline: 2px solid rgba(79, 70, 229, .25); border-color: var(--primary); }
+button { font: inherit; cursor: pointer; }
+.primary {
+  width: 100%; margin-top: 18px; padding: 12px; border: 0; border-radius: 10px;
+  background: var(--primary); color: #fff; font-weight: 600;
+}
+.primary:hover:not(:disabled) { background: var(--primary-dark); }
+.primary:disabled { opacity: .6; cursor: not-allowed; }
+.link { background: none; border: 0; color: var(--primary); padding: 0 4px; font-weight: 600; }
+.error { color: var(--debit); font-size: 14px; margin: 12px 0 0; }
+.success { color: var(--credit); font-size: 14px; margin: 12px 0 0; }
+.notice { background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+
+.hero { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 24px; align-items: center; margin-bottom: 20px; }
+.balance { font-size: 40px; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
+.account { margin: 6px 0 0; }
+.chart { width: 100%; height: auto; display: block; }
+
+.grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--bg); padding: 4px; border-radius: 12px; }
+.tabs button { border: 0; background: none; padding: 8px; border-radius: 9px; color: var(--muted); font-weight: 600; }
+.tabs button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+
+.statement { width: 100%; border-collapse: collapse; font-size: 14px; }
+.statement th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 6px 8px; }
+.statement td { padding: 10px 8px; border-top: 1px solid var(--line); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.credit { color: var(--credit); font-weight: 600; }
+.debit { color: var(--debit); font-weight: 600; }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 6px; background: #eef2ff; color: var(--primary); }
+.tag.withdrawal { background: #fee2e2; color: var(--debit); }
+.tag.transfer { background: #e0f2fe; color: #0369a1; }
+
+@media (max-width: 860px) {
+  .hero, .grid { grid-template-columns: 1fr; }
+  .page { padding: 16px; }
+}
